@@ -60,6 +60,10 @@ services:
       <<: *storage
       AUTH_MODE: ${AUTH_MODE:-password}
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3001}
+      UBER_AUTH_USER: ${UBER_AUTH_USER:-kegino}
+      UBER_AUTH_PASSWORD: ${UBER_AUTH_PASSWORD:-kegino@2004}
+      UBER_API_KEY: ${UBER_API_KEY:-}
+      UBER_AUTH_DISABLED: ${UBER_AUTH_DISABLED:-false}
       CONTEXT_API_KEY: ${CONTEXT_API_KEY:-}
       DATAFORSEO_API_KEY: ${DATAFORSEO_API_KEY:-}
       TREG_API_TOKEN: ${TREG_API_TOKEN:-}
