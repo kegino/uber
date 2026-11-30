@@ -33,6 +33,12 @@ import { Route as AcceptInvitationIdRouteImport } from './routes/accept-invitati
 import { Route as ApiCspReportRouteImport } from './routes/api/csp-report'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiPrivacyRegionRouteImport } from './routes/api/privacy-region'
+import { Route as ApiTrendsIndexRouteImport } from './routes/api/trends/index'
+import { Route as ApiTrendsExploreRouteImport } from './routes/api/trends/explore'
+import { Route as ApiTrendsRelatedRouteImport } from './routes/api/trends/related'
+import { Route as ApiTrendsRegionsRouteImport } from './routes/api/trends/regions'
+import { Route as ApiTrendsSuggestRouteImport } from './routes/api/trends/suggest'
+import { Route as ApiTrendsTrendingRouteImport } from './routes/api/trends/trending'
 import { Route as ApiSignUpStatusRouteImport } from './routes/api/sign-up-status'
 import { Route as RReportIdRouteImport } from './routes/r/$reportId'
 import { Route as StripeProjectsLoginRouteImport } from './routes/stripe-projects.login'
@@ -204,6 +210,36 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
 const ApiPrivacyRegionRoute = ApiPrivacyRegionRouteImport.update({
   id: '/api/privacy-region',
   path: '/api/privacy-region',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTrendsIndexRoute = ApiTrendsIndexRouteImport.update({
+  id: '/api/trends/',
+  path: '/api/trends/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTrendsExploreRoute = ApiTrendsExploreRouteImport.update({
+  id: '/api/trends/explore',
+  path: '/api/trends/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTrendsRelatedRoute = ApiTrendsRelatedRouteImport.update({
+  id: '/api/trends/related',
+  path: '/api/trends/related',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTrendsRegionsRoute = ApiTrendsRegionsRouteImport.update({
+  id: '/api/trends/regions',
+  path: '/api/trends/regions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTrendsSuggestRoute = ApiTrendsSuggestRouteImport.update({
+  id: '/api/trends/suggest',
+  path: '/api/trends/suggest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTrendsTrendingRoute = ApiTrendsTrendingRouteImport.update({
+  id: '/api/trends/trending',
+  path: '/api/trends/trending',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSignUpStatusRoute = ApiSignUpStatusRouteImport.update({
@@ -562,6 +598,18 @@ export interface FileRoutesByFullPath {
   '/p/$projectId/ai-visibility/prompts/$promptId': typeof AppPProjectIdAiVisibilityPromptsPromptIdRoute
   '/p/$projectId/audit/issues/$resultId': typeof AppPProjectIdAuditIssuesResultIdRoute
   '/api/local-seo/maps/$projectId/$z/$x/$y': typeof ApiLocalSeoMapsProjectIdZXYRoute
+  '/api/trends': typeof ApiTrendsIndexRoute
+
+  '/api/trends/explore': typeof ApiTrendsExploreRoute
+
+  '/api/trends/related': typeof ApiTrendsRelatedRoute
+
+  '/api/trends/regions': typeof ApiTrendsRegionsRoute
+
+  '/api/trends/suggest': typeof ApiTrendsSuggestRoute
+
+  '/api/trends/trending': typeof ApiTrendsTrendingRoute
+
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
@@ -715,6 +763,12 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/api/trends'
+    | '/api/trends/explore'
+    | '/api/trends/related'
+    | '/api/trends/regions'
+    | '/api/trends/suggest'
+    | '/api/trends/trending'
     | '/auth-error'
     | '/connect'
     | '/forgot-password'
@@ -937,6 +991,12 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  ApiTrendsIndexRoute: typeof ApiTrendsIndexRoute
+  ApiTrendsExploreRoute: typeof ApiTrendsExploreRoute
+  ApiTrendsRelatedRoute: typeof ApiTrendsRelatedRoute
+  ApiTrendsRegionsRoute: typeof ApiTrendsRegionsRoute
+  ApiTrendsSuggestRoute: typeof ApiTrendsSuggestRoute
+  ApiTrendsTrendingRoute: typeof ApiTrendsTrendingRoute
   AppRouteRoute: typeof AppRouteRouteWithChildren
   AuthRoute: typeof AuthRouteWithChildren
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
@@ -971,6 +1031,49 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+  '/api/trends/': {
+    id: '/api/trends/'
+    path: '/api/trends'
+    fullPath: '/api/trends'
+    preLoaderRoute: typeof ApiTrendsIndexRouteImport
+    parentRoute: typeof rootRouteImport
+  }
+  '/api/trends/explore': {
+    id: '/api/trends/explore'
+    path: '/api/trends/explore'
+    fullPath: '/api/trends/explore'
+    preLoaderRoute: typeof ApiTrendsExploreRouteImport
+    parentRoute: typeof rootRouteImport
+  }
+  '/api/trends/related': {
+    id: '/api/trends/related'
+    path: '/api/trends/related'
+    fullPath: '/api/trends/related'
+    preLoaderRoute: typeof ApiTrendsRelatedRouteImport
+    parentRoute: typeof rootRouteImport
+  }
+  '/api/trends/regions': {
+    id: '/api/trends/regions'
+    path: '/api/trends/regions'
+    fullPath: '/api/trends/regions'
+    preLoaderRoute: typeof ApiTrendsRegionsRouteImport
+    parentRoute: typeof rootRouteImport
+  }
+  '/api/trends/suggest': {
+    id: '/api/trends/suggest'
+    path: '/api/trends/suggest'
+    fullPath: '/api/trends/suggest'
+    preLoaderRoute: typeof ApiTrendsSuggestRouteImport
+    parentRoute: typeof rootRouteImport
+  }
+  '/api/trends/trending': {
+    id: '/api/trends/trending'
+    path: '/api/trends/trending'
+    fullPath: '/api/trends/trending'
+    preLoaderRoute: typeof ApiTrendsTrendingRouteImport
+    parentRoute: typeof rootRouteImport
+  }
+
     '/_app': {
       id: '/_app'
       path: ''
@@ -1696,6 +1799,12 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
 )
 
 const rootRouteChildren: RootRouteChildren = {
+  ApiTrendsIndexRoute: ApiTrendsIndexRoute,
+  ApiTrendsExploreRoute: ApiTrendsExploreRoute,
+  ApiTrendsRelatedRoute: ApiTrendsRelatedRoute,
+  ApiTrendsRegionsRoute: ApiTrendsRegionsRoute,
+  ApiTrendsSuggestRoute: ApiTrendsSuggestRoute,
+  ApiTrendsTrendingRoute: ApiTrendsTrendingRoute,
   AppRouteRoute: AppRouteRouteWithChildren,
   AuthRoute: AuthRouteWithChildren,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
