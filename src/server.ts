@@ -364,7 +364,16 @@ async function handleAppRequest(
     );
   }
 
-  return appFetch(request);
+  const resp = await appFetch(request);
+  if (pathname.startsWith("/api/trends")) {
+    const h = new Headers(resp.headers);
+    h.set("access-control-allow-origin","*");
+    h.set("access-control-allow-methods","GET,POST,OPTIONS");
+    h.set("access-control-allow-headers","content-type,x-uber-key,authorization");
+    h.set("x-uber-cors","1");
+    return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers: h });
+  }
+  return resp;
 }
 
 // Export Workflow classes as named exports. SiteAuditWorkflow and the
